@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChatHub</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Giriş ekranı -->
+  <div id="login-screen">
+    <div class="login-box">
+      <h1>ChatHub'a Katıl</h1>
+      <input id="username-input" type="text" placeholder="Kullanıcı adın..." maxlength="24" />
+      <button id="join-btn">Giriş Yap</button>
+    </div>
+  </div>
+
+  <!-- Ana uygulama -->
+  <div id="app" class="hidden">
+    <!-- Sol: kanal listesi -->
+    <div class="sidebar">
+      <div class="server-name">ChatHub Sunucusu</div>
+
+      <div class="channel-group">
+        <div class="group-title">METİN KANALLARI</div>
+        <div id="text-channels"></div>
+      </div>
+
+      <div class="channel-group">
+        <div class="group-title">SESLİ KANALLAR</div>
+        <div id="voice-channels"></div>
+      </div>
+
+      <div id="voice-panel" class="voice-panel hidden">
+        <div class="voice-panel-title">Sesli kanaldasın</div>
+        <div class="voice-controls">
+          <button id="mute-btn" title="Mikrofonu kapat/aç">🎤</button>
+          <button id="screenshare-btn" title="Ekranı paylaş">🖥️</button>
+          <button id="leave-voice-btn" title="Sesli kanaldan çık">📞</button>
+        </div>
+        <div id="voice-members"></div>
+      </div>
+
+      <div class="user-panel">
+        <span id="my-username"></span>
+      </div>
+    </div>
+
+    <!-- Orta: mesajlaşma / ekran görüntüleri -->
+    <div class="main">
+      <div class="topbar">
+        <span id="current-channel-name">genel</span>
+      </div>
+
+      <div id="screen-share-area" class="screen-share-area hidden"></div>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="message-form" class="message-form">
+        <input id="message-input" type="text" placeholder="Mesaj yaz..." autocomplete="off" />
+        <button type="submit">Gönder</button>
+      </form>
+    </div>
+
+    <!-- Sağ: çevrimiçi kullanıcılar -->
+    <div class="members-sidebar">
+      <div class="group-title">ÇEVRİMİÇİ — <span id="online-count">0</span></div>
+      <div id="member-list"></div>
+    </div>
+  </div>
+
+  <audio id="remote-audio-container"></audio>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
